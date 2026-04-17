@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Editor</title>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" rel="stylesheet">
+    <link href="./editor.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <section class="brand">
+                <div class="eyebrow">Focused Writing</div>
+                <h1>Atelier Editor</h1>
+                <p>把富文本编辑器从“能用”升级到“顺手”。支持草稿恢复、文件导入导出、状态感知和更清晰的交互。</p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">文档概览</div>
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-value" id="wordCount">0</div>
+                        <div class="stat-label">字数</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="readingTime">0</div>
+                        <div class="stat-label">预计阅读（分钟）</div>
+                    </div>
+                </div>
+                <div class="meta-row">
+                    <span>上次保存</span>
+                    <span id="lastSavedText">尚未保存</span>
+                </div>
+                <div class="meta-row">
+                    <span>当前格式</span>
+                    <span id="currentFormatText">草稿</span>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">快捷操作</div>
+                <div class="actions">
+                    <button class="btn btn-primary" id="saveDraftButton" type="button">保存草稿</button>
+                    <button class="btn btn-secondary" id="exportJsonButton" type="button">导出 JSON</button>
+                    <button class="btn btn-secondary" id="exportHtmlButton" type="button">导出 HTML</button>
+                    <button class="btn btn-ghost" id="importButton" type="button">导入文件</button>
+                    <button class="btn btn-danger" id="clearButton" type="button">清空草稿</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">使用提示</div>
+                <ul class="hint">
+                    <li>`Ctrl/Cmd + S` 可立即保存到本地草稿。</li>
+                    <li>支持导入本工具导出的 `.json`，也支持读取 `.html` 内容。</li>
+                    <li>自动保存只在内容有变化时触发，避免无意义写入。</li>
+                </ul>
+            </section>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div class="doc-head">
+                    <div class="doc-fields">
+                        <input id="documentTitle" class="doc-title" type="text" value="未命名文档" aria-label="文档标题">
+                        <div class="doc-subtitle">更好的结构，更干净的状态管理，更稳的导入导出体验。</div>
+                    </div>
+                    <div class="status-pill" id="saveStatus">自动保存已启用</div>
+                </div>
+
+                <div class="utility-bar">
+                    <button class="btn btn-primary" id="quickSaveButton" type="button">立即保存</button>
+                    <button class="btn btn-secondary" id="openJsonExportButton" type="button">另存为 JSON</button>
+                    <button class="btn btn-secondary" id="openHtmlExportButton" type="button">导出网页</button>
+                    <button class="btn btn-ghost" id="loadFileButton" type="button">加载文档</button>
+                </div>
+            </header>
+
+            <section class="editor-region">
+                <div class="editor-layout">
+                    <div class="editor-card">
+                        <div id="editor"></div>
+                    </div>
+
+                    <div class="editor-footer-card">
+                        <div class="editor-footer">
+                            <div class="footer-metrics">
+                                <span class="metric-chip" id="paragraphCount">段落 0</span>
+                                <span class="metric-chip" id="charCount">字符 0</span>
+                                <span class="metric-chip" id="autosaveCountdown">下次自动保存 15s</span>
+                            </div>
+                            <div id="footerNote">草稿保存在浏览器本地存储中。</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <input type="file" id="fileInput" accept=".json,.html,.htm">
+
+    <div class="modal-overlay" id="exportModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+            <h2 id="exportTitle">导出文档</h2>
+            <p id="exportDescription">请输入导出文件名。</p>
+            <div>
+                <label for="exportFileName">文件名</label>
+                <input id="exportFileName" class="input" type="text" placeholder="例如：my-article">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelExportButton" type="button">取消</button>
+                <button class="btn btn-primary" id="confirmExportButton" type="button">确认导出</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+    <script src="./editor.js"></script>
+</body>
+</html>
